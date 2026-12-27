@@ -379,14 +379,124 @@ html.a11y-space body :is(p,li,dd){margin-bottom:.9em}
 }
 html.a11y-still,html.a11y-still *,html.a11y-still *::before,html.a11y-still *::after{transition:none!important;animation:none!important;scroll-behavior:auto!important}
 
+/* ===== דף הנחיתה של האלקטרו הילינג (body.lp). שלושה מסכים בטלפון: פתיח כהה, אמצע בהיר, סיום כהה. הפירוט ב-DESIGN.md, סעיף 15 =====
+   "לילה בורדו" (.night): רקע כהה מאוד עם טקסט שמנת וזהב. כל זוג טקסט ורקע בניגודיות 7 ומעלה. הקו לקישוט בלבד */
+.night{--n-bg:#1A0A12;--n-line:#4A1A2C;--n-text:#FBF5EE;--n-soft:#E9DDD3;--n-gold:#E2A55A;--n-edge:#3FA56E;background:var(--n-bg);color:var(--n-text)}
+.night :is(h1,h2){color:var(--n-text)}
+.night :focus-visible{outline-color:var(--n-gold);box-shadow:none} /* על הרקע הכהה מסגרת המיקוד בזהב */
+.night .btn-wa{border-color:var(--n-edge)} /* שפה בהירה, כדי שגבול הכפתור הירוק ייראה על הרקע הכהה */
+.lp-hero{padding:0}
+.lp .sec-h{font-size:1.5rem}
+
+/* מסך 1: הצילום לרוחב מלא, ומתחתיו הכותרת, שלושה נתונים והכפתור. בקוד הטקסט בא לפני הצילום (סדר הקריאה) */
+.lp-hero-in{display:flex;flex-direction:column}
+.lp-img{order:-1}
+.lp-img img{width:100%;height:215px;object-fit:cover;object-position:50% 45%}
+.lp-copy{padding:1rem 1.25rem 1.125rem}
+.lp-hero h1{font-size:1.72rem;line-height:1.17}
+.lp-lead{margin-top:.5rem;font-size:1rem;line-height:1.5;color:var(--n-soft)}
+.lp-facts{display:flex;flex-wrap:wrap;justify-content:space-between;gap:.125rem .75rem;margin:.8rem 0;padding:.55rem 0;border-block:1px solid var(--n-line);list-style:none;font-family:var(--head);font-weight:700;font-size:.92rem;line-height:1.4;color:var(--n-gold)}
+.lp-hero .btn,.lp-final .btn{width:100%;min-height:3.375rem;padding-block:.5rem;font-size:1.08rem;text-align:center}
+.lp-note{margin-top:.5rem;font-size:.9rem;line-height:1.4;text-align:center;color:var(--n-soft)}
+
+/* מסך 2: ארבע תועלות עם קו נחושת, רצועת צילומים שנגללת לצדדים, וסרטון במקופל */
+.lp-gains{padding:1.75rem 0 1.6rem}
+.gains{display:grid;gap:.9rem;margin-top:1rem;list-style:none}
+.gains li{padding-inline-start:.875rem;border-inline-start:3px solid var(--copper)}
+.gains strong{display:block;font-family:var(--head);font-weight:700;font-size:1.08rem;line-height:1.3;color:var(--burgundy)}
+.gains span{display:block;font-size:1rem;line-height:1.45;color:var(--muted)}
+.lp-look{padding:1.5rem 0}
+.gal-grid.strip{columns:auto;display:flex;align-items:flex-start;gap:.75rem;margin-top:.875rem;padding-bottom:.5rem;overflow-x:auto;scroll-snap-type:x proximity}
+.strip .gal-item{flex:0 0 auto;margin:0;scroll-snap-align:start}
+.strip .gal-item img{width:auto;max-width:none;height:190px;max-height:none;border-radius:var(--r-s)}
+.lp-video{margin-top:.625rem}
+.lp-video details{margin-bottom:0}
+.lp-video .reel-item{max-width:21rem;margin-inline:auto;padding:0 1rem 1rem}
+.lp-film{display:block;width:100%;border-radius:var(--r-s);background:var(--n-bg)} /* לקובץ הסרטון שיעלה לאתר */
+
+/* מסך 3: הפרטים כרשימת הגדרות, ארבע שאלות מקופלות, וסיום כהה עם כפתור */
+.lp-plan{padding:1.75rem 0}
+.plan{margin-top:.75rem;border-top:1px solid var(--line)}
+.plan>div{display:grid;grid-template-columns:4.5rem minmax(0,1fr);gap:.75rem;padding:.58rem 0;border-bottom:1px solid var(--line)}
+.plan dt{font-family:var(--head);font-weight:700;font-size:.95rem;line-height:1.45;color:var(--burgundy)}
+.plan dd{font-size:1rem;line-height:1.4}
+.lp-plan .faq{margin-top:1.25rem}
+.lp .faq summary{padding:.8rem 1rem;font-size:1.02rem;line-height:1.4}
+.lp .faq summary::after{align-self:flex-start} /* הסימן נשאר בגובה השורה הראשונה גם כשהשאלה נשברת לכמה שורות, ומסתובב במקומו */
+.lp .faq details p{padding:0 1rem .9rem;font-size:1rem;line-height:1.55}
+.lp-final{padding:2rem 0 1.5rem;text-align:center}
+.lp-final h2{font-size:1.6rem}
+.lp-final p{margin-top:.4rem;font-size:1rem;line-height:1.5;color:var(--n-soft)}
+.lp-final .btn{margin-top:1rem}
+.lp-final .lp-tel{margin-top:.5rem}
+.lp-tel a{display:inline-flex;align-items:center;min-height:44px;font-weight:700;color:var(--n-gold)}
+.lp .site-foot{padding:.6rem 0 calc(.6rem + env(safe-area-inset-bottom));border-top:1px solid var(--n-line);font-size:.92rem}
+.lp-foot{display:flex;flex-wrap:wrap;justify-content:center;gap:0 1.5rem}
+.lp .site-foot li a{min-height:44px;color:var(--n-text)}
+.lp .site-foot a:hover{color:var(--n-gold)}
+
+@media (max-width:900px){
+  /* בטלפון ראש הדף נגלל עם הדף ומפנה גובה, והתפריט נפתח מתחתיו */
+  .lp .site-head{position:relative}
+  .lp .nav{position:absolute;inset:100% 0 auto 0}
+}
+@media (max-width:760px){
+  /* הסרגל התחתון: כפתור אחד. main.js מציג אותו (body.bar-on) רק כשכפתור הפתיח וכפתור הסיום מחוץ למסך.
+     כשהוא מוסתר הוא יוצא מיד גם מסדר המיקוד (בלי תנועת יציאה), כדי שמעבר מהיר ב-Tab לא ינחת על כפתור שנעלם */
+  .lp .quick{pointer-events:none}
+  .lp .quick>*{pointer-events:auto}
+  .lp .mbar{transform:translateY(100%);visibility:hidden}
+  .lp.bar-on .mbar{transform:none;visibility:visible;transition:transform .25s ease}
+  /* כפתור הנגישות הצף: בדף הזה הוא בפינה העליונה, ליד כפתור התפריט (שזז ומפנה לו מקום), כדי שהחלק התחתון של המסך
+     יישאר לכפתור הוואטסאפ בכל גובה מסך. הלוח שלו נפתח כלפי מטה */
+  .lp .a11y{top:15px;bottom:auto;inset-inline:auto 16px}
+  .lp .menu-btn{margin-inline-end:56px}
+  .lp .a11y-panel{top:calc(100% + 12px);bottom:auto;inset-inline:auto -4px;max-height:calc(100vh - 165px);max-height:calc(100dvh - 165px)}
+}
+@media (min-width:901px){
+  /* במחשב: הפתיח בשני טורים (הטקסט בצד ההתחלה, הצילום עד קצה המסך), התועלות בשני טורים, והפרטים ליד השאלות */
+  .lp .sec-h{font-size:2rem}
+  .lp-hero-in{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
+  .lp-img{order:0;position:relative;min-height:31rem}
+  .lp-img img{position:absolute;inset:0;height:100%}
+  .lp-copy{align-self:center;width:100%;max-width:calc(var(--max)/2);margin-inline-start:auto;padding:3.5rem 1.25rem;padding-inline-end:3.5rem}
+  .lp-hero h1{font-size:clamp(2.2rem,3.3vw,2.9rem)}
+  .lp-lead{margin-top:.9rem;font-size:1.15rem;line-height:1.55}
+  .lp-facts{justify-content:flex-start;gap:.25rem 2rem;margin:1.4rem 0;padding:.8rem 0;font-size:1.02rem}
+  .lp-hero .btn,.lp-final .btn{width:auto;padding-inline:2rem}
+  .lp-note{margin-top:.7rem;text-align:start}
+  .lp-gains{padding:3.5rem 0 3rem}
+  .gains{grid-template-columns:1fr 1fr;gap:1.6rem 3rem;margin-top:1.5rem}
+  .gains strong{font-size:1.2rem}
+  .gains span{font-size:1.08rem}
+  .lp-look{padding:3rem 0}
+  .gal-grid.strip{gap:.75rem;margin-top:1.25rem}
+  .strip .gal-item img{height:230px}
+  .lp-video{max-width:34rem;margin-top:1rem}
+  .lp-plan{padding:3.5rem 0}
+  .lp-two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:3rem;align-items:start;margin-top:1.25rem}
+  .lp-two .plan,.lp-plan .lp-two .faq{margin-top:0}
+  .plan>div{grid-template-columns:6rem minmax(0,1fr);padding:.75rem 0}
+  .plan dt{font-size:1rem}
+  .plan dd{font-size:1.06rem}
+  .lp-final{padding:3.5rem 0 2.5rem}
+  .lp-final h2{font-size:2.2rem}
+  .lp-final p{font-size:1.12rem}
+  .lp .site-foot{padding:1rem 0}
+}
+
 /* ניגודיות גבוהה: מהגדרת המכשיר (prefers-contrast) או מתפריט הנגישות (a11y-contrast). הטקסט כהה מאוד והגבולות ברורים.
    בתפריט הנגישות גם כל הרקעים לבנים */
 @media (prefers-contrast:more){
   :root{--ink:#1A0810;--burgundy:#33101D;--muted:#2A0F19;--copper:#7A3D17;--copper-m:#5C2C0F;--copper-d:#5C2C0F;--copper-t:#5C2C0F;--wa:#0A4022;--wa-d:#062B17;--line:#5B3A43}
   .btn,.form-row input,.form-row select,.form-row textarea{border-color:var(--ink)}
+  .night{--n-bg:#000;--n-line:#fff;--n-text:#fff;--n-soft:#fff;--n-gold:#FFD9A0;--n-edge:#fff}
+  .night .btn{border-color:#fff}
 }
 html.a11y-contrast{--ink:#1A0810;--burgundy:#33101D;--muted:#2A0F19;--copper:#7A3D17;--copper-m:#5C2C0F;--copper-d:#5C2C0F;--copper-t:#5C2C0F;--wa:#0A4022;--wa-d:#062B17;--line:#5B3A43;--cream:#fff;--blush:#fff;--peach:#fff;--rose:#fff}
 html.a11y-contrast :is(.btn,.form-row input,.form-row select,.form-row textarea){border-color:var(--ink)}
+html.a11y-contrast .night{--n-bg:#000;--n-line:#fff;--n-text:#fff;--n-soft:#fff;--n-gold:#FFD9A0;--n-edge:#fff}
+html.a11y-contrast .night .btn{border-color:#fff}
 html.a11y-contrast .page-hero.kids{background:#fff}
 html.a11y-contrast :is(.hero,.alt,.rose,.page-hero){border-block:1px solid var(--line)}
 html.a11y-contrast :is(.nav a:hover,.btn-ghost:hover,.btn-light:hover,.a11y-opt:hover){text-decoration:underline}

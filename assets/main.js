@@ -59,5 +59,15 @@
         status.textContent='וואטסאפ נפתח בלשונית חדשה, עם ההודעה מוכנה. נשאר ללחוץ שם על שליחה. אפשר גם ';
         status.appendChild(a)}
     })}
+  // דף הנחיתה (body.lp): הסרגל התחתון מופיע רק כשכפתור הפתיח וכפתור הסיום מחוץ למסך, כך שרואים כפתור וואטסאפ אחד בכל רגע
+  var bar=document.querySelector('.lp .mbar');
+  if(bar&&'IntersectionObserver' in window){
+    var seen=[];
+    var bo=new IntersectionObserver(function(es){
+      es.forEach(function(e){var i=seen.indexOf(e.target);if(e.isIntersecting){if(i<0)seen.push(e.target)}else if(i>=0)seen.splice(i,1)});
+      document.body.classList.toggle('bar-on',!seen.length);
+    });
+    document.querySelectorAll('.lp main .btn-wa').forEach(function(c){bo.observe(c)});
+  }
   var y=document.getElementById('yr');if(y)y.textContent=new Date().getFullYear();
 })();
