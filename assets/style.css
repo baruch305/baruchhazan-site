@@ -485,6 +485,50 @@ html.a11y-still,html.a11y-still *,html.a11y-still *::before,html.a11y-still *::a
   .lp .site-foot{padding:1rem 0}
 }
 
+/* ===== סגנון דף הנחיתה בשאר דפי המוצר (body.lp עם lp-warm או lp-ink). הפירוט ב-DESIGN.md, סעיף 16 =====
+   הצבעים של האתר במקום "לילה בורדו": lp-warm על הבורדו של הלוגו, lp-ink על היין הכהה (אירועי ערב).
+   העטיפה משאירה את מצב הניגודיות הגבוהה של .night חזק מהצבעים האלה */
+@media not (prefers-contrast:more){
+  html:not(.a11y-contrast) .lp-warm .night{--n-bg:#4A1A2C;--n-line:#D0763A;--n-text:#FFFCF8;--n-soft:#F8E9DE;--n-gold:#E8B999}
+  html:not(.a11y-contrast) .lp-ink .night{--n-bg:#2A0F19;--n-line:#D0763A;--n-text:#FFFCF8;--n-soft:#F8E9DE;--n-gold:#E8B999}
+}
+/* איזה חלק של הצילום נשאר כשהוא נחתך לרוחב המסך (הגובה באחוזים, לפי המפרט של כל דף) */
+.lp-img.y8 img{object-position:50% 8%}
+.lp-img.y15 img{object-position:50% 15%}
+.lp-img.y30 img{object-position:50% 30%}
+.lp-img.y38 img{object-position:50% 38%}
+.lp-img.y50 img{object-position:50% 50%}
+.lp-img.y62 img{object-position:50% 62%}
+.lp-img.y72 img{object-position:50% 72%}
+/* קטע נוסף במסך 2: שלוש החבילות (קייטנות) או תמונת הכלים (איך צליל נולד) */
+.lp-more{padding:1.75rem 0 1.6rem}
+.lp-one{margin-top:.875rem}
+.lp-one img{width:100%;height:11.875rem;object-fit:cover;border-radius:var(--r-s)}
+/* דף בלי צילום (lp-noimg): הכותרת גדולה יותר ויש יותר אוויר מעליה */
+.lp-noimg .lp-copy{padding-top:2rem}
+.lp-noimg .lp-hero h1{font-size:2rem}
+/* התחתית: שורה של שלוש פעילויות קרובות, ומתחתיה שורת הקישורים הקבועה */
+/* כותרת הסיום נשברת לשורות באורך דומה, כדי שמילה אחת לא תישאר לבד בשורה */
+:is(.lp-warm,.lp-ink) .lp-final h2{text-wrap:balance}
+/* לוח הפרטים: טור הכותרות ברוחב קבוע, ומתרחב רק כשמילה ארוכה צריכה יותר מקום (טקסט גדול מאוד עם ריווח אותיות) */
+:is(.lp-warm,.lp-ink) .plan>div{grid-template-columns:auto minmax(0,1fr)}
+:is(.lp-warm,.lp-ink) .plan dt{width:4.5rem;min-width:min-content}
+@media (min-width:901px){
+  .lp-more{padding:3.5rem 0 3rem}
+  .lp-more .gains{grid-template-columns:repeat(3,1fr)} /* שלוש החבילות בשורה אחת */
+  .lp-one{max-width:40rem;margin-top:1.25rem}
+  .lp-one img{height:20rem}
+  /* צילום ברוחב 720 (lp-small): הפתיח נמוך יותר, והצילום נשאר בגודל שלו. במסך רחב הוא ממורכז והרקע הכהה ממשיך סביבו */
+  :is(.lp-warm,.lp-ink) .plan dt{width:6rem}
+  .lp-small .lp-img{min-height:26rem}
+  .lp-small .lp-img img{max-width:720px;margin-inline:auto}
+  /* בלי צילום: טור אחד מיושר לתחילת השורה, ושלושת הנתונים בגדול */
+  .lp-noimg .lp-hero-in{display:block;max-width:var(--max);margin-inline:auto}
+  .lp-noimg .lp-copy{max-width:calc(44rem + 2.5rem);margin-inline:0;padding:4rem 1.25rem}
+  .lp-noimg .lp-hero h1{font-size:clamp(2.4rem,3.6vw,3.2rem)}
+  .lp-noimg .lp-facts{font-size:1.35rem}
+}
+
 /* ניגודיות גבוהה: מהגדרת המכשיר (prefers-contrast) או מתפריט הנגישות (a11y-contrast). הטקסט כהה מאוד והגבולות ברורים.
    בתפריט הנגישות גם כל הרקעים לבנים */
 @media (prefers-contrast:more){
