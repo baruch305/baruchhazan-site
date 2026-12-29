@@ -33,6 +33,12 @@
     else if(a.classList.contains('film'))send('film_opened',{location:where(a),film:a.getAttribute('data-film')});
     else if(a.classList.contains('btn'))send('cta_clicked',{location:where(a),button_text:(a.textContent||'').replace(/\s+/g,' ').trim().slice(0,60)});
   },true);
+  var ended={}; // סרטון שנוגן עד הסוף, פעם אחת לכל סרטון
+  document.addEventListener('ended',function(e){
+    var v=e.target;if(!v||v.tagName!=='VIDEO')return;
+    var m=/([^\/?#]+)\.mp4(?:[?#]|$)/.exec(v.currentSrc||v.src||'');if(!m||ended[m[1]])return;
+    ended[m[1]]=1;send('video_completed',{film:m[1]});
+  },true);
   var form=document.getElementById('lead');
   if(form){form.classList.add('ph-no-capture');form.addEventListener('submit',function(){sendOnce('whatsapp_clicked',{location:'form'})})}
   var marks=[50,90],ticking=false;
