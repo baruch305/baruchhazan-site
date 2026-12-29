@@ -413,6 +413,12 @@ html.a11y-still,html.a11y-still *,html.a11y-still *::before,html.a11y-still *::a
 /* פרק הסרטונים: כל הרילים של הסדרה, עם הכתובית הראשונה כתמונה מקדימה. בטלפון שני טורים, במחשב ארבעה.
    לחיצה פותחת חלון צפייה (main.js). בלי JavaScript הקישור פותח את קובץ הסרטון. הפירוט ב-DESIGN.md, סעיף 17 */
 .films-link{display:inline-flex;align-items:center;min-height:44px;margin-top:.5rem;font-weight:700;color:var(--copper-t)}
+/* לקוחות מספרים: סרטון המלצה אחד ולצדו ציטוט. אותו נגן של פרק הסרטונים. הפירוט ב-DESIGN.md, סעיף 18 */
+.lp-voices{padding:2rem 0;border-bottom:1px solid var(--n-line);scroll-margin-top:1rem}
+.voice{display:grid;grid-template-columns:minmax(0,9.5rem) minmax(0,1fr);gap:1rem;align-items:start;margin-top:1.1rem}
+.voice-q{margin:0;padding-inline-start:.875rem;border-inline-start:3px solid var(--copper)}
+.voice-q p{font-family:var(--head);font-weight:700;font-size:1.08rem;line-height:1.45;color:var(--n-text)}
+.voice-q footer{margin-top:.5rem;font-size:.95rem;line-height:1.4;color:var(--n-soft)}
 .lp-films{padding:2rem 0;border-bottom:1px solid var(--n-line);scroll-margin-top:1rem}
 .films-sub{margin-top:.4rem;font-size:1rem;line-height:1.5;color:var(--n-soft)}
 .films{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1.25rem .75rem;margin-top:1.1rem;list-style:none}
@@ -495,6 +501,9 @@ body.film-open{overflow:hidden}
   .gal-grid.strip{gap:.75rem;margin-top:1.25rem}
   .strip .gal-item img{height:230px}
   .lp-films{padding:3.5rem 0}
+  .lp-voices{padding:3.5rem 0}
+  .voice{grid-template-columns:minmax(0,13rem) minmax(0,32rem);gap:2rem;align-items:center}
+  .voice-q p{font-size:1.35rem}
   .films{grid-template-columns:repeat(4,minmax(0,1fr));gap:1.75rem 1rem;margin-top:1.5rem}
   .lp-plan{padding:3.5rem 0}
   .lp-two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:3rem;align-items:start;margin-top:1.25rem}
