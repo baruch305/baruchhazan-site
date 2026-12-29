@@ -409,16 +409,14 @@ html.a11y-still,html.a11y-still *,html.a11y-still *::before,html.a11y-still *::a
 .gal-grid.strip{columns:auto;display:flex;align-items:flex-start;gap:.75rem;margin-top:.875rem;padding-bottom:.5rem;overflow-x:auto;scroll-snap-type:x proximity}
 .strip .gal-item{flex:0 0 auto;margin:0;scroll-snap-align:start}
 .strip .gal-item img{width:auto;max-width:none;height:190px;max-height:none;border-radius:var(--r-s)}
-/* פרק הסרטונים: כל הרילים של הסדרה, עם הכתובית הראשונה כתמונה מקדימה. בטלפון שני טורים והראשון לרוחב מלא, במחשב חמישה.
+/* פרק הסרטונים: כל הרילים של הסדרה, עם הכתובית הראשונה כתמונה מקדימה. בטלפון שני טורים, במחשב ארבעה.
    לחיצה פותחת חלון צפייה (main.js). בלי JavaScript הקישור פותח את קובץ הסרטון. הפירוט ב-DESIGN.md, סעיף 17 */
 .films-link{display:inline-flex;align-items:center;min-height:44px;margin-top:.5rem;font-weight:700;color:var(--copper-t)}
 .lp-films{padding:2rem 0;border-bottom:1px solid var(--n-line);scroll-margin-top:1rem}
 .films-sub{margin-top:.4rem;font-size:1rem;line-height:1.5;color:var(--n-soft)}
 .films{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1.25rem .75rem;margin-top:1.1rem;list-style:none}
-.films li:first-child{grid-column:1/-1}
 .film{display:block;color:var(--n-text);text-decoration:none;border-radius:var(--r-s)}
 .film-pic{position:relative;display:block;aspect-ratio:4/5;overflow:hidden;border-radius:var(--r-s);background:var(--n-line)}
-.films li:first-child .film-pic{aspect-ratio:1/1}
 .film-pic img{display:block;width:100%;height:100%;object-fit:cover;object-position:50% 60%}
 .film-play{position:absolute;inset-block-start:.6rem;inset-inline-end:.6rem;display:grid;place-items:center;width:2.25rem;height:2.25rem;border-radius:50%;background:#1A0A12;color:#fff}
 .film-play svg{width:1.35rem;height:1.35rem}
@@ -496,9 +494,7 @@ body.film-open{overflow:hidden}
   .gal-grid.strip{gap:.75rem;margin-top:1.25rem}
   .strip .gal-item img{height:230px}
   .lp-films{padding:3.5rem 0}
-  .films{grid-template-columns:repeat(5,minmax(0,1fr));gap:1.75rem 1rem;margin-top:1.5rem}
-  .films li:first-child{grid-column:auto}
-  .films li:first-child .film-pic{aspect-ratio:4/5}
+  .films{grid-template-columns:repeat(4,minmax(0,1fr));gap:1.75rem 1rem;margin-top:1.5rem}
   .lp-plan{padding:3.5rem 0}
   .lp-two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:3rem;align-items:start;margin-top:1.25rem}
   .lp-two .plan,.lp-plan .lp-two .faq{margin-top:0}
