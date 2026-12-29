@@ -35,12 +35,12 @@
   var films=[].slice.call(document.querySelectorAll('.film'));
   if(films.length&&window.HTMLDialogElement&&HTMLDialogElement.prototype.showModal){
     var box=document.createElement('dialog');box.className='film-box night';box.setAttribute('aria-labelledby','film-title');
-    box.innerHTML='<div class="film-top"><h2 id="film-title" aria-live="polite"></h2><button type="button" data-do="close">סגירה</button></div><video controls playsinline preload="none"></video><div class="film-nav"><button type="button" data-do="-1">הסרטון הקודם</button><button type="button" data-do="1">הסרטון הבא</button></div><details><summary>הטקסט שמופיע בסרטון</summary><div></div></details>';
+    box.innerHTML='<div class="film-top"><h2 id="film-title" aria-live="polite"></h2><button type="button" data-do="close">סגירה</button></div><video controls playsinline preload="none"></video><div class="film-nav"><button type="button" data-do="-1">הסרטון הקודם</button><button type="button" data-do="1">הסרטון הבא</button></div><div class="film-text" role="group" aria-label="הטקסט שמופיע בסרטון"></div>';
     document.body.appendChild(box);
     var vid=box.querySelector('video'),cur=0;
     var show=function(i){
-      cur=(i+films.length)%films.length;var a=films[cur],out=box.querySelector('details div'),name=a.querySelector('.film-name').lastChild.textContent;
-      box.querySelector('h2').textContent=name;vid.setAttribute('aria-label','סרטון: '+name);out.textContent='';
+      cur=(i+films.length)%films.length;var a=films[cur],out=box.querySelector('.film-text'),name=a.querySelector('.film-name').lastChild.textContent;
+      box.querySelector('h2').textContent=name;vid.setAttribute('aria-label','סרטון: '+name);out.textContent='';box.scrollTop=0;
       a.dataset.text.split(' | ').forEach(function(t){var p=document.createElement('p');p.textContent=t;out.appendChild(p)});
       vid.src=a.href;var pl=vid.play();if(pl)pl.catch(function(){}); // כשהדפדפן מבקש לחיצה נוספת, כפתור הניגון של הנגן מחכה
     };
