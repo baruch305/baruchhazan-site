@@ -30,6 +30,7 @@
     if(/^https:\/\/wa\.me\//.test(h))sendOnce('whatsapp_clicked',{location:where(a)});
     else if(/^tel:/.test(h))sendOnce('phone_clicked',{location:where(a)});
     else if(/^https?:\/\//.test(h)&&a.hostname&&a.hostname!==host)send('outbound_link_clicked',{target:a.hostname.replace(/^www\./,''),location:where(a)});
+    else if(a.classList.contains('film'))send('film_opened',{location:where(a),film:a.getAttribute('data-film')});
     else if(a.classList.contains('btn'))send('cta_clicked',{location:where(a),button_text:(a.textContent||'').replace(/\s+/g,' ').trim().slice(0,60)});
   },true);
   var form=document.getElementById('lead');

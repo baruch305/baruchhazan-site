@@ -31,6 +31,27 @@
   if(rows.length){fit();window.addEventListener('resize',fit);window.addEventListener('load',fit)}
   // קישור או סרטון בתוך השורה שקיבל מיקוד נגלל כולו לתוך המסך
   rows.forEach(function(r){r.addEventListener('focusin',function(e){if(e.target!==r&&e.target.scrollIntoView)e.target.scrollIntoView({block:'nearest',inline:'nearest'})})});
+  // פרק הסרטונים: לחיצה על תמונה פותחת חלון צפייה עם כותרת, מעבר לסרטון הקודם והבא, והטקסט שמופיע על המסך
+  var films=[].slice.call(document.querySelectorAll('.film'));
+  if(films.length&&window.HTMLDialogElement&&HTMLDialogElement.prototype.showModal){
+    var box=document.createElement('dialog');box.className='film-box night';box.setAttribute('aria-labelledby','film-title');
+    box.innerHTML='<div class="film-top"><h2 id="film-title" aria-live="polite"></h2><button type="button" data-do="close">סגירה</button></div><video controls playsinline preload="none"></video><div class="film-nav"><button type="button" data-do="-1">הסרטון הקודם</button><button type="button" data-do="1">הסרטון הבא</button></div><details><summary>הטקסט שמופיע בסרטון</summary><div></div></details>';
+    document.body.appendChild(box);
+    var vid=box.querySelector('video'),cur=0;
+    var show=function(i){
+      cur=(i+films.length)%films.length;var a=films[cur],out=box.querySelector('details div'),name=a.querySelector('.film-name').lastChild.textContent;
+      box.querySelector('h2').textContent=name;vid.setAttribute('aria-label','סרטון: '+name);out.textContent='';
+      a.dataset.text.split(' | ').forEach(function(t){var p=document.createElement('p');p.textContent=t;out.appendChild(p)});
+      vid.src=a.href;var pl=vid.play();if(pl)pl.catch(function(){}); // כשהדפדפן מבקש לחיצה נוספת, כפתור הניגון של הנגן מחכה
+    };
+    films.forEach(function(a,i){a.addEventListener('click',function(e){
+      if(e.ctrlKey||e.metaKey||e.shiftKey)return;e.preventDefault();box.showModal();document.body.classList.add('film-open');show(i)})});
+    box.addEventListener('click',function(e){
+      if(e.target===box){box.close();return}
+      var b=e.target.closest('[data-do]');if(!b)return;
+      if(b.dataset.do==='close')box.close();else show(cur+Number(b.dataset.do))});
+    box.addEventListener('close',function(){vid.pause();vid.removeAttribute('src');vid.load();document.body.classList.remove('film-open');films[cur].focus()});
+  }
   // טופס הפנייה פותח וואטסאפ עם ההודעה מוכנה. שום דבר לא נשמר באתר.
   // בלי שם או בלי בחירת פעילות ההודעה לא נבנית: ליד השדה מופיעה הודעה בעברית, והמיקוד עובר לשדה הראשון שחסר
   var f=document.getElementById('lead');
