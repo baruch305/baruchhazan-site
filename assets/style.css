@@ -440,6 +440,8 @@ html.a11y-still,html.a11y-still *,html.a11y-still *::before,html.a11y-still *::a
 .film-text{margin-top:.75rem}
 .film-text p{font-size:1rem;line-height:1.55;color:var(--n-soft)}
 .film-text p+p{margin-top:.2rem}
+/* שלושה סרטונים בשורה אחת (אולטרה סגול): בטלפון נגללת לצד, וקצה הסרטון הבא מציץ. במחשב זה לצד זה */
+@media (max-width:760px){.films-row{position:relative;display:flex;overflow-x:auto;scroll-snap-type:x proximity;margin-inline:-20px;padding:.25rem 20px .6rem;scroll-padding-inline:20px}.films-row>li{flex:0 0 68%;scroll-snap-align:start}}
 body.film-open{overflow:hidden}
 
 /* מסך 3: הפרטים כרשימת הגדרות, ארבע שאלות מקופלות, וסיום כהה עם כפתור */
@@ -505,6 +507,7 @@ body.film-open{overflow:hidden}
   .voice{grid-template-columns:minmax(0,13rem) minmax(0,32rem);gap:2rem;align-items:center}
   .voice-q p{font-size:1.35rem}
   .films{grid-template-columns:repeat(4,minmax(0,1fr));gap:1.75rem 1rem;margin-top:1.5rem}
+  .films-row{grid-template-columns:repeat(3,minmax(0,17rem));gap:1.75rem 1.25rem}
   .lp-plan{padding:3.5rem 0}
   .lp-two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:3rem;align-items:start;margin-top:1.25rem}
   .lp-two .plan,.lp-plan .lp-two .faq{margin-top:0}
