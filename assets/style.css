@@ -6,7 +6,7 @@
   --wa:#116436;--wa-d:#0C4F2A; /* ירוק הוואטסאפ: טקסט לבן עליו בניגודיות 7 ומעלה */
   --r-s:12px;--r-l:22px;
   --shadow:0 12px 32px rgba(74,26,44,.12);
-  --max:1180px;--head:"Rubik","Assistant",sans-serif;--body:"Assistant",system-ui,sans-serif;
+  --max:1180px;--head:"Rubik","Heebo","Assistant",sans-serif;--body:"Heebo","Assistant",system-ui,sans-serif;
 }
 *{box-sizing:border-box;margin:0;padding:0}
 /* ריווח הגלילה שומר שרכיב שקיבל מיקוד לא יוסתר מאחורי ראש הדף, הסרגל התחתון והכפתורים הצפים */
